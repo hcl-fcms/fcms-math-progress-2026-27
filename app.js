@@ -30,7 +30,7 @@ function lessonCard(row) {
   const top = el("summary");
   const { number, title } = lessonParts(row.lesson);
   top.append(el("span", "lesson-id", number), el("span", "lesson-title", title));
-  top.append(el("span", "lesson-meta", `${row.dateLabel || "日期未列"} · ${row.periods || "—"} 節`), el("span", "chevron"));
+  top.append(el("span", "lesson-meta", `${row.week ? `第 ${row.week.trim()} 週 · ` : ""}${row.dateLabel || "日期未列"} · ${row.periods || "—"} 節`), el("span", "chevron"));
   const body = el("div", "lesson-body");
   const grid = el("div", "detail-grid");
   for (const [key, wide] of [["objectives", true], ["content", true], ["resources", false], ["worksheets", false], ["notes", true], ["learningUnit", false], ["strand", false]]) {
@@ -44,9 +44,9 @@ function lessonCard(row) {
 function noteCard(row) {
   const box = el("details", "note-card");
   const title = row.unit === "主題學習週" ? "主題學習週" : "單元補充／日程備註";
-  box.append(el("summary", "", `${title}${row.dateLabel ? ` · ${row.dateLabel}` : ""}`));
+  box.append(el("summary", "", `${title}${row.week ? ` · 第 ${row.week.trim()} 週` : ""}${row.dateLabel ? ` · ${row.dateLabel}` : ""}`));
   const body = el("div", "note-body");
-  const values = [["content", "教學內容"], ["resources", "資源"], ["worksheets", "工作紙"], ["notes", "備註"]];
+  const values = [["strand", "範疇"], ["learningUnit", "學習單位"], ["objectives", "教學目標"], ["periods", "節數"], ["content", "教學內容"], ["resources", "資源"], ["worksheets", "工作紙"], ["notes", "備註"]];
   for (const [key, label] of values) if (row[key]) body.append(el("p", "", `${label}：${row[key]}`));
   body.append(el("small", "source-location", `來源：${row.sourceLocation}`));
   box.append(body);
