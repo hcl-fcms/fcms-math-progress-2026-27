@@ -14,3 +14,11 @@
 ## 更新
 
 將 Word 檔放入 `sources/` 並保留現有檔名，執行 `python scripts/extract.py`，核對數據後提交 `data.json`。本機可用 `python -m http.server 8000` 預覽；GitHub Pages 從 `main` 分支根目錄發布。
+
+## 2026–27 下學期修訂草稿
+
+新增學期切換，下學期資料在 `data-lower.json`，上學期 `data.json` 維持原樣。可用 `?semester=lower&grade=p2` 或 `?semester=lower&grade=p6` 直接開啟。
+
+來源為老師提供的2025–26下學期三份Word（存於被git忽略的 `sources/2025-26下學期/`），配合現有27/8/2026修訂教師行事曆，重新安排日期。執行 `python scripts/prepare_lower.py` 可重建下學期草稿及JSON。修訂Word、PDF、驗收及待核項在相鄰 `數學/2026-27下學期進度表/`，不公開原始Word。
+
+下學期明確標為草稿；課本版本、每循環教節容量、校本評核日期及範圍待核。原Word舊式EQ分式轉為原生數學分數，JSON使用 `[[frac:分子:分母]]` 由網站安全DOM渲染為直式分數。Jev抽樣覆核未達定稿門檻，不能稱為通過。詳情以本地驗收紀錄為準。

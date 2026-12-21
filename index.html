@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="郭怡雅神父紀念學校 2026–27 年度二年級及六年級上學期數學科教學進度閱讀版。">
+  <meta name="description" content="郭怡雅神父紀念學校 2026–27 年度二年級及六年級上下學期數學科教學進度閱讀版。">
   <meta name="theme-color" content="#132b37">
-  <title>數學教學進度｜2026–27 上學期</title>
+  <title>數學教學進度｜2026–27</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
       <div class="eyebrow"><span class="eyebrow-mark"></span> CURRICULUM ATLAS · 2026–27</div>
       <h1>數學科<br><em>教學進度</em></h1>
       <p class="hero-copy">把橫向進度表，變成一眼找到課次、目標與教學活動的閱讀頁。</p>
-      <div class="hero-meta"><span>郭怡雅神父紀念學校</span><span>上學期</span><span>二年級 × 六年級</span></div>
+      <div class="hero-meta"><span>郭怡雅神父紀念學校</span><span id="semester-label">上學期</span><span>二年級 × 六年級</span></div>
       <div class="hero-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </header>
@@ -33,11 +33,13 @@
       <div class="control-panel">
         <div class="control-top"><div><p class="section-kicker">FIND YOUR LESSON</p><h2>選擇要看的進度</h2></div><p id="result-count" aria-live="polite"></p></div>
         <div class="controls">
+          <fieldset class="segmented"><legend>學期</legend><label><input type="radio" name="semester" value="upper" checked><span>上學期</span></label><label><input type="radio" name="semester" value="lower"><span>下學期</span></label></fieldset>
           <fieldset class="segmented"><legend>年級</legend><label><input type="radio" name="grade" value="p2" checked><span>二年級</span></label><label><input type="radio" name="grade" value="p6"><span>六年級</span></label></fieldset>
           <label class="search-box"><span class="sr-only">搜尋課次、目標或備註</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="搜尋課次、目標、備註…" autocomplete="off"></label>
           <label class="week-select">週次 <select id="week"><option value="">全部週次</option></select></label>
         </div>
       </div>
+      <div id="draft-notice" class="draft-notice" hidden><strong>2026–27 下學期・修訂草稿</strong><p>以2025–26課程底稿，按27/8/2026修訂教師行事曆重排。課本版本、每循環教節容量、校本小測日期及評考範圍待科組確認。</p><p>下學期：18/1開始。3–5、8/3：小一至小二主題學習週／小六呈分試；3–4、7–8/6：小一至小二主題學習週；3–4/6：小六畢業評估。二年級第21課安排於27/5–2/6；六年級第19課屬增潤，安排於畢業評估後10–18/6。實際教節分配待核。</p></div>
       <div class="summary" id="summary"></div>
       <div class="section-heading"><div><p class="section-kicker">TEACHING SEQUENCE</p><h2>按單元閱讀</h2></div><button id="expand-all" type="button">展開全部</button></div>
       <div id="results" class="results" aria-live="polite"></div>

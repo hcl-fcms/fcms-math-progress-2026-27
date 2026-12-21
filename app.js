@@ -1,5 +1,19 @@
 const $ = (selector) => document.querySelector(selector);
 let data;
+let semester = "upper";
+const semesterData = {};
+function mathText(node, value) {
+  const parts = String(value).split(/(\[\[frac:[^:\]]+:[^\]]+\]\])/g);
+  for (const part of parts) {
+    const match = part.match(/^\[\[frac:([^:]+):([^\]]+)\]\]$/);
+    if (!match) { node.append(document.createTextNode(part)); continue; }
+    const fraction = el("span", "fraction");
+    fraction.setAttribute("aria-label", `${match[2]}分之${match[1]}`);
+    fraction.append(el("span", "numerator", match[1]), el("span", "denominator", match[2]));
+    node.append(fraction);
+  }
+  return node;
+}
 let gradeId = "p2";
 let query = "";
 let week = "";
@@ -21,7 +35,7 @@ function lessonParts(text) {
 function detail(label, value, wide = false) {
   if (!value) return null;
   const box = el("div", `detail-group${wide ? " wide" : ""}`);
-  box.append(el("p", "detail-label", label), el("p", "detail-text", value));
+  box.append(el("p", "detail-label", label), mathText(el("p", "detail-text"), value));
   return box;
 }
 function lessonCard(row) {
@@ -76,6 +90,9 @@ function renderWeeks() {
 }
 function render() {
   const g = grade();
+  $("#draft-notice").hidden = semester !== "lower";
+  $("#semester-label").textContent = semester === "upper" ? "上學期" : "下學期・修訂草稿";
+  const url = new URL(location.href); url.searchParams.set("semester", semester); url.searchParams.set("grade", gradeId); history.replaceState(null, "", url);
   const rows = visibleRows();
   const groups = groupsFor(rows);
   const nav = $("#unit-nav");
@@ -101,7 +118,7 @@ function render() {
     button.type = "button"; button.addEventListener("click", () => section.scrollIntoView({ behavior: "smooth", block: "start" })); nav.append(button);
   });
   if (!rows.length) results.append(el("div", "empty", "找不到相關內容，請試試其他關鍵字或週次。"));
-  $("#source-label").textContent = `資料來源：${g.source} · 2026–27 上學期`;
+  $("#source-label").textContent = `資料來源：${g.source} · 2026–27 ${semester === "upper" ? "上學期" : "下學期（修訂草稿）"}`;
   renderReferences(g);
   $("#expand-all").textContent = expanded ? "收起全部" : "展開全部";
 }
@@ -120,11 +137,19 @@ async function start() {
     const response = await fetch("data.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     data = await response.json();
+    semesterData.upper = data;
+    const lowerResponse = await fetch("data-lower.json");
+    if (!lowerResponse.ok) throw new Error(`HTTP ${lowerResponse.status}`);
+    semesterData.lower = await lowerResponse.json();
+    document.querySelectorAll('input[name="semester"]').forEach((radio) => radio.addEventListener("change", () => {
+      semester = radio.value; data = semesterData[semester]; week = ""; query = ""; $("#search").value = ""; renderWeeks(); render();
+    }));
     document.querySelectorAll('input[name="grade"]').forEach((radio) => radio.addEventListener("change", () => { gradeId = radio.value; week = ""; renderWeeks(); render(); }));
     $("#search").addEventListener("input", (event) => { query = event.target.value; render(); });
     $("#week").addEventListener("change", (event) => { week = event.target.value; render(); });
     $("#expand-all").addEventListener("click", () => { expanded = !expanded; document.querySelectorAll(".lesson-card").forEach((card) => { card.open = expanded; }); $("#expand-all").textContent = expanded ? "收起全部" : "展開全部"; });
     const params = new URLSearchParams(location.search);
+    if (params.get("semester") === "lower") { semester = "lower"; data = semesterData.lower; document.querySelector('input[name="semester"][value="lower"]').checked = true; }
     if (params.get("grade") === "p6") { gradeId = "p6"; document.querySelector('input[value="p6"]').checked = true; }
     renderWeeks(); render();
   } catch (error) {
